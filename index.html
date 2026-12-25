@@ -70,6 +70,10 @@
                         <div class="text-[9px] text-slate-400 font-semibold">เวลาปัจจุบัน</div>
                         <div id="live-clock" class="text-[11px] sm:text-xs font-bold text-rose-600 tabular-nums mt-0.5">--:--:--</div>
                     </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k/edit?gid=2103001170#gid=2103001170" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm" title="เปิดชีตหลังบ้าน">
+                        <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">ชีตหลังบ้าน</span>
+                    </a>
                     <button id="refresh-btn" onclick="fetchSheetData(true)" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm">
                         <i data-lucide="refresh-cw" id="refresh-icon" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">รีเฟรช</span>
@@ -98,7 +102,7 @@
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
                             <th class="py-3.5 px-4 text-center w-12">#</th>
-                            <th class="py-3.5 px-4">เวลานับถอยหลัง (SLA 4 ชม.)</th>
+                            <th class="py-3.5 px-4">เวลานับถอยหลัง (4 ชม.)</th>
                             <th class="py-3.5 px-4">บาร์โค้ดประจำรถ</th>
                             <th class="py-3.5 px-4">เลขทะเบียนรถ</th>
                             <th class="py-3.5 px-4 text-center w-24">รายละเอียด</th>
@@ -256,7 +260,11 @@
                             bgBags: parseInt(getVal(5).replace(/,/g, ''), 10) || 0
                         };
                     })
-                    .filter(row => row.route || row.barcode); // กรองแถวว่างออก
+                    .filter(row => {
+                        // กรองแถวว่าง และแถวหัวตารางที่อาจติดมาจากชีตออก (เช่น บาร์โค้ดประจำรถ, เลขทะเบียนรถ)
+                        const isHeaderRow = row.barcode === 'บาร์โค้ดประจำรถ' || row.license === 'เลขทะเบียนรถ' || row.route === 'ชื่อเส้นทาง';
+                        return (row.route || row.barcode) && !isHeaderRow && row.arriveDate;
+                    });
 
                 // สร้างลายเซ็นข้อมูลเพื่อเทียบว่า Database มีการเปลี่ยนแปลงจริงหรือไม่
                 const nextSignature = JSON.stringify(
@@ -291,17 +299,7 @@
             const filtered = vehicleRows;
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" class="py-12 text-center text-slate-400">
-                            <div class="flex flex-col items-center gap-2">
-                                <i data-lucide="inbox" class="w-8 h-8 text-slate-300"></i>
-                                <p>ไม่มีรถรอลงในชีต Database ขณะนี้</p>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-                lucide.createIcons();
+                tbody.innerHTML = '';
                 return;
             }
 
