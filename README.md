@@ -1,2 +1,0 @@
-# Comprehensive-LH-operation
-รถรอลง
