@@ -126,7 +126,7 @@
 
     <!-- Footer -->
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-400">
-        เกณฑ์เวลาลงของ: นับถอยหลัง 4 ชั่วโมง จากคอลัมน์ D (เวลารถเข้าสาขาจริง) เทียบกับเวลาปัจจุบัน
+        นับถอยหลัง 4 ชั่วโมง จากรถหยุดเวลา เร็วทีสุด 𝘥𝘦𝘴𝘪𝘨𝘯 𝘣𝘺 𝘋𝘪𝘯𝘨
     </footer>
 
     <script>
@@ -310,49 +310,49 @@
                         rowBg: 'bg-sky-50/70 hover:bg-sky-100/70 border-l-4 border-l-sky-400/70',
                         detailBg: 'bg-sky-50/50',
                         num: 'text-sky-800',
-                        barcode: 'bg-sky-500/15 text-sky-900 border-sky-400/40',
-                        license: 'bg-white/75 text-sky-950 border-sky-300/70',
-                        btn: 'bg-sky-500/15 text-sky-800 hover:bg-sky-500/25 border border-sky-400/40'
+                        barcode: 'text-sky-900',
+                        license: 'text-sky-950',
+                        btn: 'text-sky-800 hover:text-sky-950'
                     },
                     {
                         rowBg: 'bg-amber-50/70 hover:bg-amber-100/70 border-l-4 border-l-amber-400/70',
                         detailBg: 'bg-amber-50/50',
                         num: 'text-amber-800',
-                        barcode: 'bg-amber-500/15 text-amber-900 border-amber-400/40',
-                        license: 'bg-white/75 text-amber-950 border-amber-300/70',
-                        btn: 'bg-amber-500/15 text-amber-800 hover:bg-amber-500/25 border border-amber-400/40'
+                        barcode: 'text-amber-900',
+                        license: 'text-amber-950',
+                        btn: 'text-amber-800 hover:text-amber-950'
                     },
                     {
                         rowBg: 'bg-emerald-50/70 hover:bg-emerald-100/70 border-l-4 border-l-emerald-400/70',
                         detailBg: 'bg-emerald-50/50',
                         num: 'text-emerald-800',
-                        barcode: 'bg-emerald-500/15 text-emerald-900 border-emerald-400/40',
-                        license: 'bg-white/75 text-emerald-950 border-emerald-300/70',
-                        btn: 'bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500/25 border border-emerald-400/40'
+                        barcode: 'text-emerald-900',
+                        license: 'text-emerald-950',
+                        btn: 'text-emerald-800 hover:text-emerald-950'
                     },
                     {
                         rowBg: 'bg-violet-50/70 hover:bg-violet-100/70 border-l-4 border-l-violet-400/70',
                         detailBg: 'bg-violet-50/50',
                         num: 'text-violet-800',
-                        barcode: 'bg-violet-500/15 text-violet-900 border-violet-400/40',
-                        license: 'bg-white/75 text-violet-950 border-violet-300/70',
-                        btn: 'bg-violet-500/15 text-violet-800 hover:bg-violet-500/25 border border-violet-400/40'
+                        barcode: 'text-violet-900',
+                        license: 'text-violet-950',
+                        btn: 'text-violet-800 hover:text-violet-950'
                     },
                     {
                         rowBg: 'bg-pink-50/70 hover:bg-pink-100/70 border-l-4 border-l-pink-400/70',
                         detailBg: 'bg-pink-50/50',
                         num: 'text-pink-800',
-                        barcode: 'bg-pink-500/15 text-pink-900 border-pink-400/40',
-                        license: 'bg-white/75 text-pink-950 border-pink-300/70',
-                        btn: 'bg-pink-500/15 text-pink-800 hover:bg-pink-500/25 border border-pink-400/40'
+                        barcode: 'text-pink-900',
+                        license: 'text-pink-950',
+                        btn: 'text-pink-800 hover:text-pink-950'
                     },
                     {
                         rowBg: 'bg-cyan-50/70 hover:bg-cyan-100/70 border-l-4 border-l-cyan-400/70',
                         detailBg: 'bg-cyan-50/50',
                         num: 'text-cyan-800',
-                        barcode: 'bg-cyan-500/15 text-cyan-900 border-cyan-400/40',
-                        license: 'bg-white/75 text-cyan-950 border-cyan-300/70',
-                        btn: 'bg-cyan-500/15 text-cyan-800 hover:bg-cyan-500/25 border border-cyan-400/40'
+                        barcode: 'text-cyan-900',
+                        license: 'text-cyan-950',
+                        btn: 'text-cyan-800 hover:text-cyan-950'
                     }
                 ];
                 const palette = rowPalettes[index % rowPalettes.length];
@@ -364,34 +364,34 @@
                         <!-- อัปเดตโดย renderCountdownCells -->
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-md border font-mono text-xs sm:text-sm font-semibold shadow-xs ${palette.barcode}">${escapeHtml(row.barcode) || '-'}</span>
+                        <span class="font-mono text-xs sm:text-sm font-semibold ${palette.barcode}">${escapeHtml(row.barcode) || '-'}</span>
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-md border text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
+                        <span class="text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
                     </td>
                     <td class="py-3.5 px-4 text-center">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors shadow-xs ${palette.btn}">
+                        <span class="inline-flex items-center justify-center w-8 h-8 transition-colors ${palette.btn}">
                             <i data-lucide="chevron-down" id="chevron-${index}" class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
                         </span>
                     </td>
                 </tr>
                 <tr id="details-row-${index}" class="${isExpanded ? '' : 'hidden'} ${palette.detailBg}">
-                    <td colspan="5" class="px-4 py-4 sm:px-6 border-b border-slate-200/80">
+                    <td colspan="5" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-sm">
-                            <div class="bg-white p-3 rounded-xl border border-purple-300 shadow-xs">
-                                <div class="text-[11px] font-semibold text-purple-700 mb-1">ชื่อเส้นทาง</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-purple-700 mb-0.5">ชื่อเส้นทาง</div>
                                 <div class="text-xs font-semibold text-purple-950 break-words">${escapeHtml(row.route) || '-'}</div>
                             </div>
-                            <div class="bg-white p-3 rounded-xl border border-cyan-300 shadow-xs">
-                                <div class="text-[11px] font-semibold text-cyan-800 mb-1">เวลารถเข้าสาขาจริง</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5">เวลารถเข้าสาขาจริง</div>
                                 <div class="font-semibold text-cyan-950 tabular-nums">${escapeHtml(row.arriveText) || '-'}</div>
                             </div>
-                            <div class="bg-white p-3 rounded-xl border border-teal-300 shadow-xs">
-                                <div class="text-[11px] font-semibold text-teal-800 mb-1">พัสดุที่ถึงแล้ว</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5">พัสดุที่ถึงแล้ว</div>
                                 <div class="font-bold text-teal-950 tabular-nums">${row.parcels.toLocaleString()}</div>
                             </div>
-                            <div class="bg-white p-3 rounded-xl border border-amber-300 shadow-xs">
-                                <div class="text-[11px] font-semibold text-amber-800 mb-1">ถุง BG ที่ถึงแล้ว</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5">ถุง BG ที่ถึงแล้ว</div>
                                 <div class="font-bold text-amber-950 tabular-nums">${row.bgBags.toLocaleString()}</div>
                             </div>
                         </div>
@@ -438,17 +438,17 @@
 
                 let badgeClass = 'bg-emerald-500/15 text-emerald-800 border-emerald-500/35';
 
+                let textClass = 'text-emerald-700';
+
                 if (remainingMs < 0) {
-                    badgeClass = 'bg-rose-500/15 text-rose-800 border-rose-500/35';
+                    textClass = 'text-rose-600';
                 } else if (remainingMs < 60 * 60 * 1000) {
-                    badgeClass = 'bg-amber-500/15 text-amber-800 border-amber-500/35';
+                    textClass = 'text-amber-600';
                 }
 
                 if (cell) {
                     cell.innerHTML = `
-                        <div class="inline-flex items-center px-3 py-1 rounded-full border ${badgeClass} text-xs font-bold tabular-nums shadow-xs">
-                            <span>${timeText}</span>
-                        </div>
+                        <span class="text-xs sm:text-sm font-bold tabular-nums ${textClass}">${timeText}</span>
                     `;
                 }
             });
