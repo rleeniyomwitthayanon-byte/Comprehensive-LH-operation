@@ -74,6 +74,11 @@
                         <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">ชีตหลังบ้าน</span>
                     </a>
+                    <button id="completed-btn" onclick="toggleSidebar(true)" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-semibold transition-all shadow-sm" title="รายการลงเสร็จแล้ว">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span class="hidden sm:inline">ลงเสร็จแล้ว</span>
+                        <span id="completed-count-badge" class="bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
+                    </button>
                     <button id="refresh-btn" onclick="fetchSheetData(true)" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm">
                         <i data-lucide="refresh-cw" id="refresh-icon" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">รีเฟรช</span>
@@ -105,12 +110,13 @@
                             <th class="py-3.5 px-4">เวลานับถอยหลัง (4 ชม.)</th>
                             <th class="py-3.5 px-4">บาร์โค้ดประจำรถ</th>
                             <th class="py-3.5 px-4">เลขทะเบียนรถ</th>
+                            <th class="py-3.5 px-4 text-center w-32">สถานะ</th>
                             <th class="py-3.5 px-4 text-center w-24">รายละเอียด</th>
                         </tr>
                     </thead>
                     <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
                         <tr>
-                            <td colspan="5" class="py-12 text-center text-slate-400">
+                            <td colspan="6" class="py-12 text-center text-slate-400">
                                 <div class="flex flex-col items-center gap-2">
                                     <i data-lucide="loader-2" class="w-8 h-8 animate-spin text-blue-500"></i>
                                     <p>กำลังเชื่อมต่อและดึงข้อมูลจากชีต Database...</p>
@@ -129,18 +135,168 @@
         นับถอยหลัง 4 ชั่วโมง จากรถหยุดเวลา เร็วทีสุด 𝘥𝘦𝘴𝘪𝘨𝘯 𝘣𝘺 𝘋𝘪𝘯𝘨
     </footer>
 
+    <!-- Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+
+    <!-- Completed Vehicles Sidebar (Drawer) -->
+    <aside id="completed-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-slate-200">
+        <!-- Sidebar Header -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+                <h2 class="text-base font-bold text-slate-900">รายการลงเสร็จแล้ว</h2>
+                <span id="sidebar-count-badge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="toggleSidebar(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors" title="ปิด">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Content -->
+        <div id="completed-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/30">
+            <!-- รายการรถที่ลงเสร็จแล้วจะถูกแสดงที่นี่ -->
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="px-5 py-3.5 border-t border-slate-200 bg-white flex items-center justify-between text-xs">
+            <span class="text-slate-400">บันทึกอัตโนมัติในเครื่องนี้</span>
+            <button onclick="clearCompletedItems()" class="text-rose-600 hover:text-rose-700 font-semibold px-2.5 py-1 rounded-md hover:bg-rose-50 transition-colors">
+                ล้างทั้งหมด
+            </button>
+        </div>
+    </aside>
+
     <script>
         // --- การตั้งค่า Google Sheets ---
         const SHEET_ID = '1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k';
         const SHEET_NAME = 'Database';
         const REFRESH_INTERVAL_MS = 10000; // ดึงข้อมูลใหม่ทุก 10 วินาที
         const SLA_HOURS = 4; // นับถอยหลัง 4 ชั่วโมง
+        const COMPLETED_STORAGE_KEY = 'completed_vehicles_v1';
 
         // ตัวแปรเก็บข้อมูลรถรอลง
         let vehicleRows = [];
+        let completedItems = loadCompletedItems();
         let expandedRows = new Set(); // จำแถวที่เปิดดรอปดาวน์ค้างไว้
         let isFetching = false;
         let lastDataSignature = ''; // เก็บลายเซ็นข้อมูลล่าสุดเพื่อตรวจจับการเปลี่ยนแปลงของ Database
+
+        function getRowKey(row) {
+            return `${row.barcode || ''}|${row.license || ''}|${row.arriveText || ''}`;
+        }
+
+        function loadCompletedItems() {
+            try {
+                const raw = localStorage.getItem(COMPLETED_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCompletedItems() {
+            try {
+                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(completedItems));
+            } catch (e) {}
+        }
+
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('completed-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!sidebar || !backdrop) return;
+            if (open) {
+                backdrop.classList.remove('hidden');
+                sidebar.classList.remove('translate-x-full');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function markAsCompleted(event, key) {
+            event.stopPropagation(); // ไม่ให้ไปกดเปิด/ปิดดรอปดาวน์
+            const target = vehicleRows.find(r => getRowKey(r) === key);
+            if (!target) return;
+
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            const finishedAt = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+            completedItems.unshift({
+                key: key,
+                route: target.route,
+                barcode: target.barcode,
+                license: target.license,
+                arriveText: target.arriveText,
+                parcels: target.parcels,
+                bgBags: target.bgBags,
+                finishedAt: finishedAt
+            });
+            saveCompletedItems();
+            renderTable();
+            renderCompletedSidebar();
+        }
+
+        function restoreItem(key) {
+            completedItems = completedItems.filter(item => item.key !== key);
+            saveCompletedItems();
+            renderTable();
+            renderCompletedSidebar();
+        }
+
+        function clearCompletedItems() {
+            if (completedItems.length === 0) return;
+            completedItems = [];
+            saveCompletedItems();
+            renderTable();
+            renderCompletedSidebar();
+        }
+
+        function renderCompletedSidebar() {
+            const listEl = document.getElementById('completed-list');
+            const badgeTop = document.getElementById('completed-count-badge');
+            const badgeSidebar = document.getElementById('sidebar-count-badge');
+            const count = completedItems.length;
+
+            if (badgeTop) badgeTop.textContent = count;
+            if (badgeSidebar) badgeSidebar.textContent = count;
+            if (!listEl) return;
+
+            if (count === 0) {
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12 text-center">
+                        <i data-lucide="inbox" class="w-10 h-10 mb-2 opacity-50"></i>
+                        <p class="text-sm font-medium">ยังไม่มีรายการที่ลงเสร็จแล้ว</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listEl.innerHTML = completedItems.map(item => `
+                <div class="bg-white border border-emerald-200 rounded-xl p-3.5 shadow-sm space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-mono text-sm font-bold text-slate-900 truncate">${escapeHtml(item.barcode) || '-'}</div>
+                            <div class="text-xs font-semibold text-slate-700 truncate">${escapeHtml(item.license) || '-'}</div>
+                        </div>
+                        <button onclick="restoreItem('${escapeHtml(item.key).replace(/'/g, "\\'")}')" class="shrink-0 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg px-3 py-1.5 transition-colors shadow-sm">
+                            ย้ายกลับ
+                        </button>
+                    </div>
+                    <div class="text-[11px] text-slate-500 break-words">${escapeHtml(item.route) || '-'}</div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <div class="text-slate-600">
+                            พัสดุ <span class="font-bold text-slate-900 tabular-nums">${(item.parcels || 0).toLocaleString()}</span>
+                            <span class="mx-1.5 text-slate-300">|</span>
+                            ถุง BG <span class="font-bold text-slate-900 tabular-nums">${(item.bgBags || 0).toLocaleString()}</span>
+                        </div>
+                        <div class="text-emerald-700 font-bold tabular-nums">เสร็จ ${escapeHtml(item.finishedAt || '-')}</div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
 
         // ฟังก์ชันอัปเดตนาฬิกาเวลาปัจจุบัน และนับถอยหลังทุกวินาที
         function updateClocksAndCountdowns() {
@@ -239,8 +395,14 @@
                 if (!table || !table.rows) {
                     const emptySignature = '[]';
                     if (emptySignature !== lastDataSignature) {
+                        const isUpdate = lastDataSignature !== '';
                         lastDataSignature = emptySignature;
                         setLastUpdatedClock(new Date());
+                        if (isUpdate && completedItems.length > 0) {
+                            completedItems = [];
+                            saveCompletedItems();
+                            renderCompletedSidebar();
+                        }
                     }
                     vehicleRows = [];
                     renderTable();
@@ -280,8 +442,15 @@
                 );
 
                 if (nextSignature !== lastDataSignature) {
+                    const isUpdate = lastDataSignature !== '';
                     lastDataSignature = nextSignature;
                     setLastUpdatedClock(new Date());
+                    // ถ้ามีการเปลี่ยนแปลงข้อมูลในชีต Database ให้ล้างรายการในสไลด์บาร์ลงเสร็จแล้วออกด้วย
+                    if (isUpdate && completedItems.length > 0) {
+                        completedItems = [];
+                        saveCompletedItems();
+                        renderCompletedSidebar();
+                    }
                 }
 
                 vehicleRows = nextRows;
@@ -304,7 +473,8 @@
         function renderTable() {
             const tbody = document.getElementById('table-body');
             const now = new Date();
-            const filtered = vehicleRows;
+            const completedKeys = new Set(completedItems.map(i => i.key));
+            const filtered = vehicleRows.filter(row => !completedKeys.has(getRowKey(row)));
 
             if (filtered.length === 0) {
                 tbody.innerHTML = '';
@@ -385,6 +555,12 @@
                     <td class="py-3.5 px-4 whitespace-nowrap">
                         <span class="text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
                     </td>
+                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-sm">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            <span>ลงเสร็จแล้ว</span>
+                        </button>
+                    </td>
                     <td class="py-3.5 px-4 text-center">
                         <span class="inline-flex items-center justify-center w-8 h-8 transition-colors ${palette.btn}">
                             <i data-lucide="chevron-down" id="chevron-${index}" class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
@@ -392,7 +568,7 @@
                     </td>
                 </tr>
                 <tr id="details-row-${index}" class="${isExpanded ? '' : 'hidden'} ${palette.detailBg}">
-                    <td colspan="5" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
+                    <td colspan="6" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 text-sm">
                             <div>
                                 <div class="text-[11px] font-semibold text-purple-700 mb-0.5">ชื่อเส้นทาง</div>
@@ -421,6 +597,7 @@
 
             lucide.createIcons();
             renderCountdownCells(now, filtered);
+            renderCompletedSidebar();
         }
 
         // เปิด/ปิด ดรอปดาวน์รายละเอียดของแต่ละแถว
@@ -442,7 +619,8 @@
 
         // อัปเดตเฉพาะช่องนับเวลาถอยหลังทุกๆ วินาที (ไม่ให้หน้าจอกระพริบ)
         function renderCountdownCells(now, list) {
-            const targetList = list || vehicleRows;
+            const completedKeys = new Set(completedItems.map(i => i.key));
+            const targetList = list || vehicleRows.filter(row => !completedKeys.has(getRowKey(row)));
 
             targetList.forEach((row, index) => {
                 const cell = document.getElementById(`countdown-cell-${index}`);
@@ -501,6 +679,7 @@
         // เริ่มต้นทำงานเมื่อโหลดหน้าเสร็จ
         window.onload = function() {
             lucide.createIcons();
+            renderCompletedSidebar();
             updateClocksAndCountdowns();
             fetchSheetData();
 
