@@ -51,14 +51,10 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3">
             <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="bg-blue-600 text-white p-1.5 sm:p-2 rounded-lg shadow-sm shadow-blue-200 shrink-0">
-                        <i data-lucide="truck" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    </div>
-                    <h1 class="text-sm sm:text-lg font-bold text-slate-900 truncate">
-                        ระบบติดตามรถรอลง
-                    </h1>
-                </div>
+                <a href="https://docs.google.com/spreadsheets/d/1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k/edit?gid=2103001170#gid=2103001170" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm shrink-0" title="เปิดชีตหลังบ้าน">
+                    <i data-lucide="sheet" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">ชีตหลังบ้าน</span>
+                </a>
 
                 <!-- Right Controls: Clock & Refresh -->
                 <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
@@ -70,10 +66,6 @@
                         <div class="text-[9px] text-slate-400 font-semibold">เวลาปัจจุบัน</div>
                         <div id="live-clock" class="text-[11px] sm:text-xs font-bold text-rose-600 tabular-nums mt-0.5">--:--:--</div>
                     </div>
-                    <a href="https://docs.google.com/spreadsheets/d/1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k/edit?gid=2103001170#gid=2103001170" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm" title="เปิดชีตหลังบ้าน">
-                        <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">ชีตหลังบ้าน</span>
-                    </a>
                     <button id="completed-btn" onclick="toggleSidebar(true)" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-semibold transition-all shadow-sm" title="รายการลงเสร็จแล้ว">
                         <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                         <span class="hidden sm:inline">ลงเสร็จแล้ว</span>
@@ -106,12 +98,12 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                            <th class="py-3.5 px-4 text-center w-12">#</th>
-                            <th class="py-3.5 px-4">เวลานับถอยหลัง (4 ชม.)</th>
-                            <th class="py-3.5 px-4">บาร์โค้ดประจำรถ</th>
-                            <th class="py-3.5 px-4">เลขทะเบียนรถ</th>
-                            <th class="py-3.5 px-4 text-center w-32">สถานะ</th>
-                            <th class="py-3.5 px-4 text-center w-24">รายละเอียด</th>
+                            <th class="py-3.5 px-3 text-center w-10">#</th>
+                            <th class="py-3.5 px-3">เวลานับถอยหลัง (4 ชม.)</th>
+                            <th class="py-3.5 px-3">บาร์โค้ดประจำรถ</th>
+                            <th class="py-3.5 px-3">เลขทะเบียนรถ</th>
+                            <th class="py-3.5 px-3 text-center w-24">สถานะ</th>
+                            <th class="py-3.5 px-3 text-center w-16">รายละเอียด</th>
                         </tr>
                     </thead>
                     <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
@@ -166,6 +158,29 @@
         </div>
     </aside>
 
+    <!-- Confirm Complete Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-2 rounded-xl shrink-0">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="text-base font-bold text-slate-900">ยืนยันรถลงเสร็จแล้ว?</h3>
+                    <p id="confirm-modal-info" class="text-xs text-slate-600 mt-1 break-words"></p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    ยกเลิก
+                </button>
+                <button onclick="confirmCompleteAction()" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-sm">
+                    ยืนยันลงเสร็จแล้ว
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- การตั้งค่า Google Sheets ---
         const SHEET_ID = '1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k';
@@ -180,7 +195,7 @@
         let expandedRows = new Set(); // จำแถวที่เปิดดรอปดาวน์ค้างไว้
         let isFetching = false;
         let lastDataSignature = ''; // เก็บลายเซ็นข้อมูลล่าสุดเพื่อตรวจจับการเปลี่ยนแปลงของ Database
-
+        let pendingCompleteKey = null; // เก็บ key ของรถที่รอยืนยันว่าลงเสร็จแล้ว
         function getRowKey(row) {
             return `${row.barcode || ''}|${row.license || ''}|${row.arriveText || ''}`;
         }
@@ -216,6 +231,38 @@
         function markAsCompleted(event, key) {
             event.stopPropagation(); // ไม่ให้ไปกดเปิด/ปิดดรอปดาวน์
             const target = vehicleRows.find(r => getRowKey(r) === key);
+            if (!target) return;
+
+            // เปิดกล่องยืนยันแทนการย้ายทันที
+            pendingCompleteKey = key;
+            const modal = document.getElementById('confirm-modal');
+            const infoEl = document.getElementById('confirm-modal-info');
+            if (infoEl) {
+                infoEl.innerHTML = `บาร์โค้ด: <strong class="text-slate-900">${escapeHtml(target.barcode || '-')}</strong><br>ทะเบียนรถ: <strong class="text-slate-900">${escapeHtml(target.license || '-')}</strong>`;
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeConfirmModal() {
+            pendingCompleteKey = null;
+            const modal = document.getElementById('confirm-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmCompleteAction() {
+            if (!pendingCompleteKey) {
+                closeConfirmModal();
+                return;
+            }
+            const key = pendingCompleteKey;
+            const target = vehicleRows.find(r => getRowKey(r) === key);
+            closeConfirmModal();
             if (!target) return;
 
             const now = new Date();
@@ -410,7 +457,7 @@
                 }
 
                 // แปลงข้อมูลแถวจากชีต Database
-                // โครงสร้าง: A=ชื่อเส้นทาง, B=บาร์โค้ด, C=ทะเบียน, D=เวลารถเข้าจริง, E=พัสดุ, F=ถุง BG
+                // โครงสร้าง: A=ชื่อเส้นทาง, B=บาร์โค้ด, C=ทะเบียน, D=เวลารถเข้าจริง, E=พัสดุ, F=ถุง BG, V=สาขาปล่อยรถ
                 const nextRows = table.rows
                     .map((r) => {
                         const c = r.c || [];
@@ -545,23 +592,23 @@
 
                 return `
                 <tr onclick="toggleRow(${index})" class="${palette.rowBg} transition-colors cursor-pointer select-none" data-row-index="${index}">
-                    <td class="py-3.5 px-4 text-center ${palette.num} font-bold tabular-nums">${index + 1}</td>
-                    <td class="py-3.5 px-4 whitespace-nowrap" id="countdown-cell-${index}">
+                    <td class="py-3 px-3 text-center ${palette.num} font-bold tabular-nums">${index + 1}</td>
+                    <td class="py-3 px-3 whitespace-nowrap" id="countdown-cell-${index}">
                         <!-- อัปเดตโดย renderCountdownCells -->
                     </td>
-                    <td class="py-3.5 px-4 whitespace-nowrap">
-                        <span class="font-mono text-xs sm:text-sm font-semibold ${palette.barcode}">${escapeHtml(row.barcode) || '-'}</span>
+                    <td class="py-3 px-3 whitespace-nowrap">
+                        <span class="font-mono text-xs sm:text-sm font-bold ${palette.barcode}">${escapeHtml(row.barcode) || '-'}</span>
                     </td>
-                    <td class="py-3.5 px-4 whitespace-nowrap">
+                    <td class="py-3 px-3 whitespace-nowrap">
                         <span class="text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
                     </td>
-                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-sm">
-                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                            <span>ลงเสร็จแล้ว</span>
+                    <td class="py-3 px-3 text-center whitespace-nowrap">
+                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 min-h-[32px] rounded-md text-[11px] font-semibold transition-all shadow-sm" title="ลงเสร็จแล้ว">
+                            <i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>เสร็จแล้ว</span>
                         </button>
                     </td>
-                    <td class="py-3.5 px-4 text-center">
+                    <td class="py-3 px-3 text-center">
                         <span class="inline-flex items-center justify-center w-8 h-8 transition-colors ${palette.btn}">
                             <i data-lucide="chevron-down" id="chevron-${index}" class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
                         </span>
@@ -569,26 +616,26 @@
                 </tr>
                 <tr id="details-row-${index}" class="${isExpanded ? '' : 'hidden'} ${palette.detailBg}">
                     <td colspan="6" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 text-sm">
-                            <div>
-                                <div class="text-[11px] font-semibold text-purple-700 mb-0.5">ชื่อเส้นทาง</div>
-                                <div class="text-xs font-semibold text-purple-950 break-words">${escapeHtml(row.route) || '-'}</div>
+                        <div class="flex flex-wrap lg:flex-nowrap items-start justify-between gap-x-6 gap-y-3 text-xs">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-semibold text-purple-800 mb-0.5 whitespace-nowrap">ชื่อเส้นทาง</div>
+                                <div class="font-semibold text-purple-950 whitespace-nowrap truncate" title="${escapeHtml(row.route) || '-'}">${escapeHtml(row.route) || '-'}</div>
                             </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5">เวลารถเข้าสาขาจริง</div>
-                                <div class="font-semibold text-cyan-950 tabular-nums">${escapeHtml(row.arriveText) || '-'}</div>
+                            <div class="shrink-0">
+                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5 whitespace-nowrap">เวลารถเข้าสาขาจริง</div>
+                                <div class="font-semibold text-cyan-950 tabular-nums whitespace-nowrap">${escapeHtml(row.arriveText) || '-'}</div>
                             </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5">พัสดุที่ถึงแล้ว</div>
-                                <div class="font-bold text-teal-950 tabular-nums">${row.parcels.toLocaleString()}</div>
+                            <div class="shrink-0">
+                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5 whitespace-nowrap">พัสดุที่ถึงแล้ว</div>
+                                <div class="font-bold text-teal-950 tabular-nums whitespace-nowrap">${row.parcels.toLocaleString()}</div>
                             </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5">ถุง BG ที่ถึงแล้ว</div>
-                                <div class="font-bold text-amber-950 tabular-nums">${row.bgBags.toLocaleString()}</div>
+                            <div class="shrink-0">
+                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5 whitespace-nowrap">ถุง BG ที่ถึงแล้ว</div>
+                                <div class="font-bold text-amber-950 tabular-nums whitespace-nowrap">${row.bgBags.toLocaleString()}</div>
                             </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-rose-700 mb-0.5">หมดเวลา</div>
-                                <div class="font-bold text-rose-600 tabular-nums">${deadlineText}</div>
+                            <div class="shrink-0">
+                                <div class="text-[11px] font-semibold text-rose-700 mb-0.5 whitespace-nowrap">หมดเวลา</div>
+                                <div class="font-bold text-rose-600 tabular-nums whitespace-nowrap">${deadlineText}</div>
                             </div>
                         </div>
                     </td>
