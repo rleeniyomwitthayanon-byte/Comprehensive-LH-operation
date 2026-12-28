@@ -270,7 +270,9 @@
                         // กรองแถวว่าง และแถวหัวตารางที่อาจติดมาจากชีตออก (เช่น บาร์โค้ดประจำรถ, เลขทะเบียนรถ)
                         const isHeaderRow = row.barcode === 'บาร์โค้ดประจำรถ' || row.license === 'เลขทะเบียนรถ' || row.route === 'ชื่อเส้นทาง';
                         return (row.route || row.barcode) && !isHeaderRow && row.arriveDate;
-                    });
+                    })
+                    // เรียงลำดับตามเวลานับถอยหลังจากน้อยไปหามาก (คันที่เวลาน้อยสุด/เกินกำหนดนานสุดอยู่บนสุด)
+                    .sort((a, b) => a.arriveDate.getTime() - b.arriveDate.getTime());
 
                 // สร้างลายเซ็นข้อมูลเพื่อเทียบว่า Database มีการเปลี่ยนแปลงจริงหรือไม่
                 const nextSignature = JSON.stringify(
