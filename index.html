@@ -472,7 +472,9 @@
                             arriveText: arriveRaw,
                             arriveDate: arriveDate,
                             parcels: parseInt(getVal(4).replace(/,/g, ''), 10) || 0,
-                            bgBags: parseInt(getVal(5).replace(/,/g, ''), 10) || 0
+                            bgBags: parseInt(getVal(5).replace(/,/g, ''), 10) || 0,
+                            originBranch: getVal(6), // คอลัมน์ G: สาขาปล่อยรถ
+                            driverPhone: getVal(7)   // คอลัมน์ H: เบอร์โทรพนักงานขับรถ 1
                         };
                     })
                     .filter(row => {
@@ -485,7 +487,7 @@
 
                 // สร้างลายเซ็นข้อมูลเพื่อเทียบว่า Database มีการเปลี่ยนแปลงจริงหรือไม่
                 const nextSignature = JSON.stringify(
-                    nextRows.map(r => [r.route, r.barcode, r.license, r.arriveText, r.parcels, r.bgBags])
+                    nextRows.map(r => [r.route, r.barcode, r.license, r.arriveText, r.parcels, r.bgBags, r.originBranch, r.driverPhone])
                 );
 
                 if (nextSignature !== lastDataSignature) {
@@ -590,6 +592,12 @@
                     deadlineText = `${pad(deadlineDate.getHours())}:${pad(deadlineDate.getMinutes())}:${pad(deadlineDate.getSeconds())}`;
                 }
 
+                // จัดรูปแบบเบอร์โทรคนขับให้มีเลข 0 นำหน้าเสมอ
+                let phoneText = (row.driverPhone || '').trim();
+                if (phoneText && phoneText !== '-' && !phoneText.startsWith('0')) {
+                    phoneText = '0' + phoneText;
+                }
+
                 return `
                 <tr onclick="toggleRow(${index})" class="${palette.rowBg} transition-colors cursor-pointer select-none" data-row-index="${index}">
                     <td class="py-3 px-3 text-center ${palette.num} font-bold tabular-nums">${index + 1}</td>
@@ -603,8 +611,7 @@
                         <span class="text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
                     </td>
                     <td class="py-3 px-3 text-center whitespace-nowrap">
-                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 min-h-[32px] rounded-md text-[11px] font-semibold transition-all shadow-sm" title="ลงเสร็จแล้ว">
-                            <i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>
+                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 min-h-[32px] rounded-md text-[11px] font-semibold transition-all shadow-sm" title="ลงเสร็จแล้ว">
                             <span>เสร็จแล้ว</span>
                         </button>
                     </td>
@@ -616,26 +623,32 @@
                 </tr>
                 <tr id="details-row-${index}" class="${isExpanded ? '' : 'hidden'} ${palette.detailBg}">
                     <td colspan="6" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
-                        <div class="flex flex-wrap lg:flex-nowrap items-start justify-between gap-x-6 gap-y-3 text-xs">
-                            <div class="min-w-0 flex-1">
-                                <div class="text-[11px] font-semibold text-purple-800 mb-0.5 whitespace-nowrap">ชื่อเส้นทาง</div>
-                                <div class="font-semibold text-purple-950 whitespace-nowrap truncate" title="${escapeHtml(row.route) || '-'}">${escapeHtml(row.route) || '-'}</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-3 text-xs">
+                            <div class="col-span-2 sm:col-span-2 lg:col-span-1">
+                                <div class="text-[11px] font-semibold text-purple-800 mb-0.5">ชื่อเส้นทาง</div>
+                                <div class="font-semibold text-purple-950 break-words">${escapeHtml(row.route) || '-'}</div>
                             </div>
-                            <div class="shrink-0">
-                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5 whitespace-nowrap">เวลารถเข้าสาขาจริง</div>
-                                <div class="font-semibold text-cyan-950 tabular-nums whitespace-nowrap">${escapeHtml(row.arriveText) || '-'}</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-blue-800 mb-0.5">เบอร์โทรคนขับ 1</div>
+                                <div class="font-bold text-blue-700 tabular-nums">
+                                    ${phoneText && phoneText !== '-' ? `<a href="tel:${escapeHtml(phoneText)}" onclick="event.stopPropagation()" class="hover:underline">${escapeHtml(phoneText)}</a>` : '-'}
+                                </div>
                             </div>
-                            <div class="shrink-0">
-                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5 whitespace-nowrap">พัสดุที่ถึงแล้ว</div>
-                                <div class="font-bold text-teal-950 tabular-nums whitespace-nowrap">${row.parcels.toLocaleString()}</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5">เวลารถเข้าสาขาจริง</div>
+                                <div class="font-semibold text-cyan-950 tabular-nums">${escapeHtml(row.arriveText) || '-'}</div>
                             </div>
-                            <div class="shrink-0">
-                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5 whitespace-nowrap">ถุง BG ที่ถึงแล้ว</div>
-                                <div class="font-bold text-amber-950 tabular-nums whitespace-nowrap">${row.bgBags.toLocaleString()}</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5">พัสดุที่ถึงแล้ว</div>
+                                <div class="font-bold text-teal-950 tabular-nums">${row.parcels.toLocaleString()}</div>
                             </div>
-                            <div class="shrink-0">
-                                <div class="text-[11px] font-semibold text-rose-700 mb-0.5 whitespace-nowrap">หมดเวลา</div>
-                                <div class="font-bold text-rose-600 tabular-nums whitespace-nowrap">${deadlineText}</div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5">ถุง BG ที่ถึงแล้ว</div>
+                                <div class="font-bold text-amber-950 tabular-nums">${row.bgBags.toLocaleString()}</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-rose-700 mb-0.5">หมดเวลา</div>
+                                <div class="font-bold text-rose-600 tabular-nums">${deadlineText}</div>
                             </div>
                         </div>
                     </td>
