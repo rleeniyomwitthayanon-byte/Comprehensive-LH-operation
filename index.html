@@ -66,10 +66,10 @@
                         <div class="text-[9px] text-slate-400 font-semibold">เวลาปัจจุบัน</div>
                         <div id="live-clock" class="text-[11px] sm:text-xs font-bold text-rose-600 tabular-nums mt-0.5">--:--:--</div>
                     </div>
-                    <button id="completed-btn" onclick="toggleSidebar(true)" class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-semibold transition-all shadow-sm" title="รายการลงเสร็จแล้ว">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
-                        <span class="hidden sm:inline">ลงเสร็จแล้ว</span>
-                        <span id="completed-count-badge" class="bg-emerald-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
+                    <button id="completed-btn" onclick="toggleSidebar(true)" class="flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 active:scale-95 text-blue-800 border border-blue-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-semibold transition-all shadow-sm" title="ตรวจสอบการลง">
+                        <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-blue-600"></i>
+                        <span class="hidden sm:inline">ตรวจสอบการลง</span>
+                        <span id="completed-count-badge" class="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
                     </button>
                     <button id="refresh-btn" onclick="fetchSheetData(true)" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium transition-all shadow-sm">
                         <i data-lucide="refresh-cw" id="refresh-icon" class="w-3.5 h-3.5"></i>
@@ -99,10 +99,10 @@
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
                             <th class="py-3.5 px-3 text-center w-10">#</th>
-                            <th class="py-3.5 px-3">เวลานับถอยหลัง (4 ชม.)</th>
                             <th class="py-3.5 px-3">บาร์โค้ดประจำรถ</th>
                             <th class="py-3.5 px-3">เลขทะเบียนรถ</th>
-                            <th class="py-3.5 px-3 text-center w-24">สถานะ</th>
+                            <th class="py-3.5 px-3 text-center w-28">นับถอยหลัง</th>
+                            <th class="py-3.5 px-3 text-center w-28">หมดเวลา</th>
                             <th class="py-3.5 px-3 text-center w-16">รายละเอียด</th>
                         </tr>
                     </thead>
@@ -131,13 +131,13 @@
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
 
     <!-- Completed Vehicles Sidebar (Drawer) -->
-    <aside id="completed-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-slate-200">
+    <aside id="completed-sidebar" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-slate-200">
         <!-- Sidebar Header -->
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
             <div class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
-                <h2 class="text-base font-bold text-slate-900">รายการลงเสร็จแล้ว</h2>
-                <span id="sidebar-count-badge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-blue-600"></i>
+                <h2 class="text-base font-bold text-slate-900">ตรวจสอบการลง (เทียบ AF - AV)</h2>
+                <span id="sidebar-count-badge" class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
             </div>
             <button onclick="toggleSidebar(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors" title="ปิด">
                 <i data-lucide="x" class="w-5 h-5"></i>
@@ -146,14 +146,14 @@
 
         <!-- Sidebar Content -->
         <div id="completed-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/30">
-            <!-- รายการรถที่ลงเสร็จแล้วจะถูกแสดงที่นี่ -->
+            <!-- รายการตรวจสอบการลงจะถูกแสดงที่นี่ -->
         </div>
 
         <!-- Sidebar Footer -->
         <div class="px-5 py-3.5 border-t border-slate-200 bg-white flex items-center justify-between text-xs">
-            <span class="text-slate-400">บันทึกอัตโนมัติในเครื่องนี้</span>
-            <button onclick="clearCompletedItems()" class="text-rose-600 hover:text-rose-700 font-semibold px-2.5 py-1 rounded-md hover:bg-rose-50 transition-colors">
-                ล้างทั้งหมด
+            <span class="text-slate-400">ดึงข้อมูลจากชีต Database (AF กับ AV)</span>
+            <button onclick="fetchSheetData(true)" class="text-blue-600 hover:text-blue-700 font-semibold px-2.5 py-1 rounded-md hover:bg-blue-50 transition-colors">
+                รีเฟรชรายการ
             </button>
         </div>
     </aside>
@@ -185,35 +185,16 @@
         // --- การตั้งค่า Google Sheets ---
         const SHEET_ID = '1bKsX4_SDP3JXz4x2-iwk9flv8WiAqHYg-roiNabf-1k';
         const SHEET_NAME = 'Database';
+        const INSPECTION_SHEET_NAME = 'Rewdata';
         const REFRESH_INTERVAL_MS = 10000; // ดึงข้อมูลใหม่ทุก 10 วินาที
         const SLA_HOURS = 4; // นับถอยหลัง 4 ชั่วโมง
-        const COMPLETED_STORAGE_KEY = 'completed_vehicles_v1';
 
         // ตัวแปรเก็บข้อมูลรถรอลง
         let vehicleRows = [];
-        let completedItems = loadCompletedItems();
+        let inspectionRows = [];
         let expandedRows = new Set(); // จำแถวที่เปิดดรอปดาวน์ค้างไว้
         let isFetching = false;
         let lastDataSignature = ''; // เก็บลายเซ็นข้อมูลล่าสุดเพื่อตรวจจับการเปลี่ยนแปลงของ Database
-        let pendingCompleteKey = null; // เก็บ key ของรถที่รอยืนยันว่าลงเสร็จแล้ว
-        function getRowKey(row) {
-            return `${row.barcode || ''}|${row.license || ''}|${row.arriveText || ''}`;
-        }
-
-        function loadCompletedItems() {
-            try {
-                const raw = localStorage.getItem(COMPLETED_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveCompletedItems() {
-            try {
-                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(completedItems));
-            } catch (e) {}
-        }
 
         function toggleSidebar(open) {
             const sidebar = document.getElementById('completed-sidebar');
@@ -222,88 +203,18 @@
             if (open) {
                 backdrop.classList.remove('hidden');
                 sidebar.classList.remove('translate-x-full');
+                renderInspectionSidebar();
             } else {
                 sidebar.classList.add('translate-x-full');
                 backdrop.classList.add('hidden');
             }
         }
 
-        function markAsCompleted(event, key) {
-            event.stopPropagation(); // ไม่ให้ไปกดเปิด/ปิดดรอปดาวน์
-            const target = vehicleRows.find(r => getRowKey(r) === key);
-            if (!target) return;
-
-            // เปิดกล่องยืนยันแทนการย้ายทันที
-            pendingCompleteKey = key;
-            const modal = document.getElementById('confirm-modal');
-            const infoEl = document.getElementById('confirm-modal-info');
-            if (infoEl) {
-                infoEl.innerHTML = `บาร์โค้ด: <strong class="text-slate-900">${escapeHtml(target.barcode || '-')}</strong><br>ทะเบียนรถ: <strong class="text-slate-900">${escapeHtml(target.license || '-')}</strong>`;
-            }
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeConfirmModal() {
-            pendingCompleteKey = null;
-            const modal = document.getElementById('confirm-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function confirmCompleteAction() {
-            if (!pendingCompleteKey) {
-                closeConfirmModal();
-                return;
-            }
-            const key = pendingCompleteKey;
-            const target = vehicleRows.find(r => getRowKey(r) === key);
-            closeConfirmModal();
-            if (!target) return;
-
-            const now = new Date();
-            const pad = (n) => String(n).padStart(2, '0');
-            const finishedAt = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-            completedItems.unshift({
-                key: key,
-                route: target.route,
-                barcode: target.barcode,
-                license: target.license,
-                arriveText: target.arriveText,
-                parcels: target.parcels,
-                bgBags: target.bgBags,
-                finishedAt: finishedAt
-            });
-            saveCompletedItems();
-            renderTable();
-            renderCompletedSidebar();
-        }
-
-        function restoreItem(key) {
-            completedItems = completedItems.filter(item => item.key !== key);
-            saveCompletedItems();
-            renderTable();
-            renderCompletedSidebar();
-        }
-
-        function clearCompletedItems() {
-            if (completedItems.length === 0) return;
-            completedItems = [];
-            saveCompletedItems();
-            renderTable();
-            renderCompletedSidebar();
-        }
-
-        function renderCompletedSidebar() {
+        function renderInspectionSidebar() {
             const listEl = document.getElementById('completed-list');
             const badgeTop = document.getElementById('completed-count-badge');
             const badgeSidebar = document.getElementById('sidebar-count-badge');
-            const count = completedItems.length;
+            const count = inspectionRows.length;
 
             if (badgeTop) badgeTop.textContent = count;
             if (badgeSidebar) badgeSidebar.textContent = count;
@@ -313,36 +224,41 @@
                 listEl.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12 text-center">
                         <i data-lucide="inbox" class="w-10 h-10 mb-2 opacity-50"></i>
-                        <p class="text-sm font-medium">ยังไม่มีรายการที่ลงเสร็จแล้ว</p>
+                        <p class="text-sm font-medium">ยังไม่มีข้อมูลรถที่ลงเสร็จแล้ว (ในชีต Database)</p>
+                        <p class="text-xs mt-1 text-slate-400">กรุณาอัปเดต Code.gs และกดรันเมนูกรองข้อมูล 1 ครั้ง</p>
                     </div>
                 `;
                 lucide.createIcons();
                 return;
             }
 
-            listEl.innerHTML = completedItems.map(item => `
-                <div class="bg-white border border-emerald-200 rounded-xl p-3.5 shadow-sm space-y-2">
-                    <div class="flex items-start justify-between gap-2">
+            listEl.innerHTML = inspectionRows.map(item => {
+                const statusClass = item.isOver4Hours
+                    ? 'bg-rose-50 border-rose-200 text-rose-700'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-700';
+
+                return `
+                    <div class="bg-white border ${item.isOver4Hours ? 'border-rose-200' : 'border-emerald-200'} rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="font-mono text-sm font-bold text-slate-900 truncate">${escapeHtml(item.barcode) || '-'}</div>
-                            <div class="text-xs font-semibold text-slate-700 truncate">${escapeHtml(item.license) || '-'}</div>
+                            <div class="text-xs font-semibold text-slate-800 break-words">${escapeHtml(item.route) || '-'}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 break-all">${escapeHtml(item.barcode) || '-'}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">เวลากดสิ้นสุด: ${escapeHtml(item.finishText) || '-'}</div>
                         </div>
-                        <button onclick="restoreItem('${escapeHtml(item.key).replace(/'/g, "\\'")}')" class="shrink-0 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg px-3 py-1.5 transition-colors shadow-sm">
-                            ย้ายกลับ
-                        </button>
-                    </div>
-                    <div class="text-[11px] text-slate-500 break-words">${escapeHtml(item.route) || '-'}</div>
-                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <div class="text-slate-600">
-                            พัสดุ <span class="font-bold text-slate-900 tabular-nums">${(item.parcels || 0).toLocaleString()}</span>
-                            <span class="mx-1.5 text-slate-300">|</span>
-                            ถุง BG <span class="font-bold text-slate-900 tabular-nums">${(item.bgBags || 0).toLocaleString()}</span>
+                        <div class="shrink-0 px-2.5 py-1 rounded-md border text-xs font-bold tabular-nums ${statusClass}">
+                            ใช้เวลา ${formatHoursMinutes(item.diffMinutes)} ชม.
                         </div>
-                        <div class="text-emerald-700 font-bold tabular-nums">เสร็จ ${escapeHtml(item.finishedAt || '-')}</div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             lucide.createIcons();
+        }
+
+        // แปลงจำนวนนาทีเป็นรูปแบบ ชั่วโมง:นาที (HH:MM)
+        function formatHoursMinutes(totalMinutes) {
+            const safeMinutes = Math.max(0, Math.round(Number(totalMinutes) || 0));
+            const hours = Math.floor(safeMinutes / 60);
+            const minutes = safeMinutes % 60;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
         }
 
         // ฟังก์ชันอัปเดตนาฬิกาเวลาปัจจุบัน และนับถอยหลังทุกวินาที
@@ -389,6 +305,24 @@
             return null;
         }
 
+        // จัดรูปแบบวันที่/เวลาให้เหมือนกันทั้ง รถหยุดเวลา และ เริ่มลง (DD/MM/YYYY HH:mm:ss)
+        function formatDateTimeDisplay(rawText, fallbackDate = null) {
+            const trimmed = (rawText || '').trim();
+            if (!trimmed || trimmed === '-') return '-';
+
+            const dt = fallbackDate || parseSheetDate(trimmed);
+            if (!dt || isNaN(dt.getTime())) return escapeHtml(trimmed);
+
+            const day = String(dt.getDate()).padStart(2, '0');
+            const month = String(dt.getMonth() + 1).padStart(2, '0');
+            const year = dt.getFullYear();
+            const hours = String(dt.getHours()).padStart(2, '0');
+            const minutes = String(dt.getMinutes()).padStart(2, '0');
+            const seconds = String(dt.getSeconds()).padStart(2, '0');
+
+            return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+        }
+
         // จัดรูปแบบเวลาคงเหลือเป็น HH:MM:SS
         function formatDuration(ms) {
             const isOverdue = ms < 0;
@@ -401,6 +335,197 @@
             return `${isOverdue ? '-' : ''}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
         }
 
+        // คำนวณสถานะการนับถอยหลัง 4 ชั่วโมงจากเวลารถเข้าสาขาจริง (AF)
+        function getCountdownMeta(row, now) {
+            const deadlineDate = new Date(row.arriveDate.getTime() + SLA_HOURS * 60 * 60 * 1000);
+            const remainingMs = deadlineDate.getTime() - now.getTime();
+            const isDanger = remainingMs < 30 * 60 * 1000; // น้อยกว่า 30 นาที หรือเลยกำหนด -> สีแดง
+            const isWarning = !isDanger && remainingMs < 60 * 60 * 1000; // น้อยกว่า 1 ชั่วโมง -> สีส้ม
+
+            let theme = {
+                rowBg: 'bg-white hover:bg-slate-50/80',
+                badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                text: 'text-emerald-600',
+                accentBorder: 'border-l-4 border-l-emerald-500',
+                statusLabel: 'ปกติ'
+            };
+
+            if (isDanger) {
+                theme = {
+                    rowBg: 'bg-rose-50/40 hover:bg-rose-50/80',
+                    badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+                    text: 'text-rose-600',
+                    accentBorder: 'border-l-4 border-l-rose-500',
+                    statusLabel: remainingMs < 0 ? 'เกินกำหนด' : 'วิกฤต (<30 น.)'
+                };
+            } else if (isWarning) {
+                theme = {
+                    rowBg: 'bg-amber-50/50 hover:bg-amber-50',
+                    badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+                    text: 'text-amber-600',
+                    accentBorder: 'border-l-4 border-l-amber-500',
+                    statusLabel: 'ใกล้หมดเวลา (<1 ชม.)'
+                };
+            }
+            const deadlineFormatted = deadlineDate.toLocaleTimeString('th-TH', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            return {
+                remainingMs,
+                deadlineMs: deadlineDate.getTime(),
+                formatted: formatDuration(remainingMs),
+                deadlineFormatted,
+                theme
+            };
+        }
+
+        // จานสีสำหรับแยกรถแต่ละคันให้มองเห็นขอบเขตชัดเจน
+        const VEHICLE_PALETTES = [
+            { border: 'border-l-sky-500', rowBg: 'bg-sky-50/35 hover:bg-sky-50/70', pill: 'bg-sky-100 text-sky-800 border-sky-200' },
+            { border: 'border-l-indigo-500', rowBg: 'bg-indigo-50/35 hover:bg-indigo-50/70', pill: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+            { border: 'border-l-teal-500', rowBg: 'bg-teal-50/35 hover:bg-teal-50/70', pill: 'bg-teal-100 text-teal-800 border-teal-200' },
+            { border: 'border-l-violet-500', rowBg: 'bg-violet-50/35 hover:bg-violet-50/70', pill: 'bg-violet-100 text-violet-800 border-violet-200' },
+            { border: 'border-l-cyan-500', rowBg: 'bg-cyan-50/35 hover:bg-cyan-50/70', pill: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+            { border: 'border-l-fuchsia-500', rowBg: 'bg-fuchsia-50/35 hover:bg-fuchsia-50/70', pill: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200' },
+            { border: 'border-l-lime-600', rowBg: 'bg-lime-50/35 hover:bg-lime-50/70', pill: 'bg-lime-100 text-lime-800 border-lime-200' },
+            { border: 'border-l-amber-500', rowBg: 'bg-amber-50/35 hover:bg-amber-50/70', pill: 'bg-amber-100 text-amber-800 border-amber-200' }
+        ];
+
+        function getVehiclePalette(row, idx) {
+            const key = `${(row.barcode || '').trim()}|${(row.license || '').trim()}|${(row.route || '').trim()}`;
+            if (!key || key === '||') {
+                return VEHICLE_PALETTES[idx % VEHICLE_PALETTES.length];
+            }
+            let hash = 0;
+            for (let i = 0; i < key.length; i++) {
+                hash = ((hash << 5) - hash) + key.charCodeAt(i);
+                hash |= 0;
+            }
+            return VEHICLE_PALETTES[Math.abs(hash) % VEHICLE_PALETTES.length];
+        }
+
+        // อัปเดตเฉพาะตัวเลขเวลานับถอยหลังทุกวินาทีโดยไม่ต้องวาดตารางใหม่ทั้งก้อน
+        function renderCountdownCells(now) {
+            vehicleRows.forEach((row, idx) => {
+                if (!row.arriveDate) return;
+                const meta = getCountdownMeta(row, now);
+                const deadlineCell = document.getElementById(`deadline-${idx}`);
+                if (deadlineCell) {
+                    deadlineCell.textContent = meta.deadlineFormatted;
+                    deadlineCell.className = `font-bold tabular-nums ${meta.theme.text}`;
+                }
+                const countdownCell = document.getElementById(`countdown-${idx}`);
+                if (countdownCell) {
+                    countdownCell.textContent = meta.formatted;
+                    countdownCell.className = `font-bold tabular-nums ${meta.theme.text}`;
+                }
+            });
+        }
+
+        // วาดตารางรถรอลงและแถวดรอปดาวน์รายละเอียด
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            if (!tbody) return;
+
+            if (!vehicleRows.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-12 text-center text-slate-400">
+                            <div class="flex flex-col items-center gap-2">
+                                <i data-lucide="truck" class="w-8 h-8 text-slate-300"></i>
+                                <p>ไม่พบข้อมูลรถรอลงในชีต Database</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const now = new Date();
+            tbody.innerHTML = vehicleRows.map((row, idx) => {
+                const meta = getCountdownMeta(row, now);
+                const palette = getVehiclePalette(row, idx);
+                const isExpanded = expandedRows.has(idx);
+                const phoneClean = (row.driverPhone || '').replace(/^'+/, '').trim();
+                const phoneDisplay = phoneClean && phoneClean !== '-' ? escapeHtml(phoneClean) : '-';
+                const phoneHtml = phoneClean && phoneClean !== '-'
+                    ? `<a href="tel:${encodeURIComponent(phoneClean)}" class="text-blue-600 hover:underline font-semibold">${phoneDisplay}</a>`
+                    : `<span class="text-slate-500">-</span>`;
+                const arriveDisplay = formatDateTimeDisplay(row.arriveText, row.arriveDate);
+                const unloadStartDisplay = formatDateTimeDisplay(row.unloadStartText);
+
+                return `
+                    <tr onclick="toggleRow(${idx})" class="${palette.rowBg} border-l-4 ${palette.border} transition-colors cursor-pointer">
+                        <td class="py-3.5 px-3 text-center tabular-nums">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border text-xs font-bold ${palette.pill}">${idx + 1}</span>
+                        </td>
+                        <td class="py-3.5 px-3 font-semibold text-slate-900 break-all">${escapeHtml(row.barcode) || '-'}</td>
+                        <td class="py-3.5 px-3 font-semibold text-slate-800">${escapeHtml(row.license) || '-'}</td>
+                        <td class="py-3.5 px-3 text-center">
+                            <span id="countdown-${idx}" class="font-bold tabular-nums ${meta.theme.text}">${meta.formatted}</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-center">
+                            <span id="deadline-${idx}" class="font-bold tabular-nums ${meta.theme.text}">${meta.deadlineFormatted}</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-center">
+                            <button type="button" onclick="event.stopPropagation(); toggleRow(${idx})" class="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors" aria-label="ดูรายละเอียด">
+                                <i id="chevron-${idx}" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr id="details-row-${idx}" class="${isExpanded ? '' : 'hidden'} ${palette.rowBg} border-l-4 ${palette.border}">
+                        <td colspan="6" class="px-4 py-3 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+                                <div>
+                                    <span class="text-slate-400 font-medium">ชื่อเส้นทาง:</span>
+                                    <span class="text-slate-800 font-semibold ml-1">${escapeHtml(row.route) || '-'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium">รถหยุดเวลา:</span>
+                                    <span class="text-slate-800 font-semibold tabular-nums ml-1">${arriveDisplay}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium">เริ่มลง:</span>
+                                    <span class="text-slate-800 font-semibold tabular-nums ml-1">${unloadStartDisplay}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium">เบอร์ พขร:</span>
+                                    <span class="ml-1">${phoneHtml}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium">พัสดุ:</span>
+                                    <span class="text-slate-800 font-semibold tabular-nums ml-1">${row.parcels.toLocaleString()} ชิ้น</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium">BG:</span>
+                                    <span class="text-slate-800 font-semibold tabular-nums ml-1">${row.bgBags.toLocaleString()} ถุง</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmCompleteAction() {
+            closeConfirmModal();
+        }
+
         // ดึงข้อมูลจาก Google Sheets ผ่าน JSONP (ป้องกันปัญหา CORS)
         function fetchSheetData(isManual = false) {
             if (isFetching) return;
@@ -409,61 +534,87 @@
             const refreshIcon = document.getElementById('refresh-icon');
             if (isManual && refreshIcon) refreshIcon.classList.add('animate-spin');
 
-            const callbackName = 'gvizCallback_' + Date.now();
-            const script = document.createElement('script');
             const errorBanner = document.getElementById('error-banner');
+            let completedRequests = 0;
+            let hasError = false;
 
-            // ตั้งเวลาหมดอายุกรณีดึงข้อมูลไม่ได้
-            const timeout = setTimeout(() => {
-                cleanup();
-                errorBanner.classList.remove('hidden');
-                isFetching = false;
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-            }, 8000);
-
-            function cleanup() {
-                clearTimeout(timeout);
-                if (script.parentNode) script.parentNode.removeChild(script);
-                delete window[callbackName];
-            }
-
-            window[callbackName] = function(response) {
-                cleanup();
-                isFetching = false;
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-
-                if (!response || response.status === 'error') {
-                    errorBanner.classList.remove('hidden');
-                    return;
-                }
-
-                errorBanner.classList.add('hidden');
-                const table = response.table;
-                if (!table || !table.rows) {
-                    const emptySignature = '[]';
-                    if (emptySignature !== lastDataSignature) {
-                        const isUpdate = lastDataSignature !== '';
-                        lastDataSignature = emptySignature;
-                        setLastUpdatedClock(new Date());
-                        if (isUpdate && completedItems.length > 0) {
-                            completedItems = [];
-                            saveCompletedItems();
-                            renderCompletedSidebar();
-                        }
+            const finishOne = (isErr) => {
+                if (isErr) hasError = true;
+                completedRequests += 1;
+                if (completedRequests >= 2) {
+                    isFetching = false;
+                    if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+                    if (hasError) {
+                        errorBanner.classList.remove('hidden');
+                    } else {
+                        errorBanner.classList.add('hidden');
                     }
-                    vehicleRows = [];
                     renderTable();
-                    return;
+                    renderInspectionSidebar();
                 }
+            };
 
-                // แปลงข้อมูลแถวจากชีต Database
-                // โครงสร้าง: A=ชื่อเส้นทาง, B=บาร์โค้ด, C=ทะเบียน, D=เวลารถเข้าจริง, E=พัสดุ, F=ถุง BG, V=สาขาปล่อยรถ
-                const nextRows = table.rows
+            const loadGvizSheet = (sheetName, onSuccess) => {
+                const callbackName = 'gvizCallback_' + sheetName + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    clearTimeout(timeout);
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    delete window[callbackName];
+                };
+
+                const timeout = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    finishOne(true);
+                }, 8000);
+
+                window[callbackName] = function(response) {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    if (!response || response.status === 'error' || !response.table) {
+                        finishOne(true);
+                        return;
+                    }
+                    onSuccess(response.table);
+                    finishOne(false);
+                };
+
+                const encodedSheet = encodeURIComponent(sheetName);
+                script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodedSheet}&tqx=responseHandler:${callbackName}&_=${Date.now()}`;
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    finishOne(true);
+                };
+                document.body.appendChild(script);
+            };
+
+            // 1) ดึงชีต Database สำหรับตารางรถรอลง
+            loadGvizSheet(SHEET_NAME, (table) => {
+                const rows = table.rows || [];
+                const allRows = rows
                     .map((r) => {
                         const c = r.c || [];
-                        const getVal = (idx) => (c[idx] && c[idx].f ? c[idx].f : (c[idx] && c[idx].v !== null ? String(c[idx].v) : ''));
-                        const arriveRaw = getVal(3); // คอลัมน์ D
+                        const getVal = (idx) => {
+                            const cell = c[idx];
+                            if (!cell) return '';
+                            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+                                return String(cell.f).trim();
+                            }
+                            if (cell.v !== undefined && cell.v !== null) {
+                                return String(cell.v).trim();
+                            }
+                            return '';
+                        };
+                        const arriveRaw = getVal(3); // คอลัมน์ D (AF)
                         const arriveDate = parseSheetDate(arriveRaw) || (c[3] && c[3].v ? parseSheetDate(String(c[3].v)) : null);
+                        const finishRaw = getVal(8); // รองรับกรณีชีตเก่ามีคอลัมน์ I อยู่
 
                         return {
                             route: getVal(0),
@@ -473,191 +624,91 @@
                             arriveDate: arriveDate,
                             parcels: parseInt(getVal(4).replace(/,/g, ''), 10) || 0,
                             bgBags: parseInt(getVal(5).replace(/,/g, ''), 10) || 0,
-                            originBranch: getVal(6), // คอลัมน์ G: สาขาปล่อยรถ
-                            driverPhone: getVal(7)   // คอลัมน์ H: เบอร์โทรพนักงานขับรถ 1
+                            driverPhone: getVal(6),     // คอลัมน์ G: เบอร์โทรพนักงานขับรถ 1
+                            unloadStartText: getVal(7), // คอลัมน์ H: เวลาเริ่มต้นลงของ (AU) ในชีต Database
+                            finishText: finishRaw
                         };
                     })
                     .filter(row => {
-                        // กรองแถวว่าง และแถวหัวตารางที่อาจติดมาจากชีตออก (เช่น บาร์โค้ดประจำรถ, เลขทะเบียนรถ)
                         const isHeaderRow = row.barcode === 'บาร์โค้ดประจำรถ' || row.license === 'เลขทะเบียนรถ' || row.route === 'ชื่อเส้นทาง';
                         return (row.route || row.barcode) && !isHeaderRow && row.arriveDate;
-                    })
-                    // เรียงลำดับตามเวลานับถอยหลังจากน้อยไปหามาก (คันที่เวลาน้อยสุด/เกินกำหนดนานสุดอยู่บนสุด)
+                    });
+
+                const nextRows = allRows
+                    .filter(row => !row.finishText || row.finishText.trim() === '-' || row.finishText.trim() === '')
                     .sort((a, b) => a.arriveDate.getTime() - b.arriveDate.getTime());
 
-                // สร้างลายเซ็นข้อมูลเพื่อเทียบว่า Database มีการเปลี่ยนแปลงจริงหรือไม่
                 const nextSignature = JSON.stringify(
-                    nextRows.map(r => [r.route, r.barcode, r.license, r.arriveText, r.parcels, r.bgBags, r.originBranch, r.driverPhone])
+                    allRows.map(r => [r.route, r.barcode, r.license, r.arriveText, r.parcels, r.bgBags, r.driverPhone, r.unloadStartText])
                 );
 
                 if (nextSignature !== lastDataSignature) {
-                    const isUpdate = lastDataSignature !== '';
                     lastDataSignature = nextSignature;
                     setLastUpdatedClock(new Date());
-                    // ถ้ามีการเปลี่ยนแปลงข้อมูลในชีต Database ให้ล้างรายการในสไลด์บาร์ลงเสร็จแล้วออกด้วย
-                    if (isUpdate && completedItems.length > 0) {
-                        completedItems = [];
-                        saveCompletedItems();
-                        renderCompletedSidebar();
-                    }
                 }
 
                 vehicleRows = nextRows;
+            });
 
-                renderTable();
-            };
+            // 2) ดึงชีต Rewdata โดยตรงสำหรับหน้า "ตรวจสอบการลง" (AF vs AV)
+            loadGvizSheet(INSPECTION_SHEET_NAME, (table) => {
+                const rows = table.rows || [];
+                const now = new Date();
+                const yesterdayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 9, 0, 0, 0);
 
-            const encodedSheet = encodeURIComponent(SHEET_NAME);
-            script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodedSheet}&tqx=responseHandler:${callbackName}&_=${Date.now()}`;
-            script.onerror = () => {
-                cleanup();
-                errorBanner.classList.remove('hidden');
-                isFetching = false;
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-            };
-            document.body.appendChild(script);
-        }
+                const parsed = rows
+                    .map((r) => {
+                        const c = r.c || [];
+                        const getVal = (idx) => (c[idx] && c[idx].f ? c[idx].f : (c[idx] && c[idx].v !== null ? String(c[idx].v) : ''));
+                        const route = getVal(1);      // B: ชื่อเส้นทาง
+                        const barcode = getVal(7);    // H: บาร์โค้ดประจำรถ
+                        const license = getVal(13);   // N: เลขทะเบียนรถ
+                        const arriveRaw = getVal(31); // AF: เวลารถเข้าสาขาจริง
+                        const finishRaw = getVal(47); // AV: เวลาเสร็จสิ้นลงของ
+                        const arriveDate = parseSheetDate(arriveRaw) || (c[31] && c[31].v ? parseSheetDate(String(c[31].v)) : null);
+                        const finishDate = parseSheetDate(finishRaw) || (c[47] && c[47].v ? parseSheetDate(String(c[47].v)) : null);
 
-        // วาดตารางและอัปเดต KPI
-        function renderTable() {
-            const tbody = document.getElementById('table-body');
-            const now = new Date();
-            const completedKeys = new Set(completedItems.map(i => i.key));
-            const filtered = vehicleRows.filter(row => !completedKeys.has(getRowKey(row)));
+                        return {
+                            route,
+                            barcode,
+                            license,
+                            arriveText: arriveRaw,
+                            finishText: finishRaw,
+                            arriveDate,
+                            finishDate
+                        };
+                    })
+                    .filter(row => {
+                        const isHeaderRow = row.route === 'ชื่อเส้นทาง' || row.arriveText === 'เวลารถเข้าสาขาจริง';
+                        if (isHeaderRow || !row.arriveDate || !row.finishDate) return false;
+                        const finishTrim = (row.finishText || '').trim();
+                        if (!finishTrim || finishTrim === '-') return false;
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                return;
-            }
+                        // ลบรายการที่เป็น "รถเสริม"
+                        const isExtraTruck = String(row.route).includes('รถเสริม') || String(row.barcode).includes('รถเสริม') || String(row.license).includes('รถเสริม');
+                        if (isExtraTruck) return false;
 
-            tbody.innerHTML = filtered.map((row, index) => {
-                const isExpanded = expandedRows.has(index);
-                const rowPalettes = [
-                    {
-                        rowBg: 'bg-sky-50/70 hover:bg-sky-100/70 border-l-4 border-l-sky-400/70',
-                        detailBg: 'bg-sky-50/50',
-                        num: 'text-sky-800',
-                        barcode: 'text-sky-900',
-                        license: 'text-sky-950',
-                        btn: 'text-sky-800 hover:text-sky-950'
-                    },
-                    {
-                        rowBg: 'bg-amber-50/70 hover:bg-amber-100/70 border-l-4 border-l-amber-400/70',
-                        detailBg: 'bg-amber-50/50',
-                        num: 'text-amber-800',
-                        barcode: 'text-amber-900',
-                        license: 'text-amber-950',
-                        btn: 'text-amber-800 hover:text-amber-950'
-                    },
-                    {
-                        rowBg: 'bg-emerald-50/70 hover:bg-emerald-100/70 border-l-4 border-l-emerald-400/70',
-                        detailBg: 'bg-emerald-50/50',
-                        num: 'text-emerald-800',
-                        barcode: 'text-emerald-900',
-                        license: 'text-emerald-950',
-                        btn: 'text-emerald-800 hover:text-emerald-950'
-                    },
-                    {
-                        rowBg: 'bg-violet-50/70 hover:bg-violet-100/70 border-l-4 border-l-violet-400/70',
-                        detailBg: 'bg-violet-50/50',
-                        num: 'text-violet-800',
-                        barcode: 'text-violet-900',
-                        license: 'text-violet-950',
-                        btn: 'text-violet-800 hover:text-violet-950'
-                    },
-                    {
-                        rowBg: 'bg-pink-50/70 hover:bg-pink-100/70 border-l-4 border-l-pink-400/70',
-                        detailBg: 'bg-pink-50/50',
-                        num: 'text-pink-800',
-                        barcode: 'text-pink-900',
-                        license: 'text-pink-950',
-                        btn: 'text-pink-800 hover:text-pink-950'
-                    },
-                    {
-                        rowBg: 'bg-cyan-50/70 hover:bg-cyan-100/70 border-l-4 border-l-cyan-400/70',
-                        detailBg: 'bg-cyan-50/50',
-                        num: 'text-cyan-800',
-                        barcode: 'text-cyan-900',
-                        license: 'text-cyan-950',
-                        btn: 'text-cyan-800 hover:text-cyan-950'
-                    }
-                ];
-                const palette = rowPalettes[index % rowPalettes.length];
+                        // กรองเฉพาะเมื่อวาน เวลา 09:00 น. จนถึงเวลาปัจจุบัน
+                        return row.finishDate >= yesterdayStart && row.finishDate <= now;
+                    })
+                    .map(row => {
+                        const diffMinutes = (row.finishDate.getTime() - row.arriveDate.getTime()) / 60000;
+                        return {
+                            route: row.route,
+                            barcode: row.barcode,
+                            license: row.license,
+                            arriveText: row.arriveText,
+                            finishText: row.finishText,
+                            arriveDate: row.arriveDate,
+                            finishDate: row.finishDate,
+                            diffMinutes,
+                            isOver4Hours: diffMinutes > 240
+                        };
+                    })
+                    .sort((a, b) => b.finishDate.getTime() - a.finishDate.getTime());
 
-                // คำนวณเวลาหมดอายุ (เวลารถเข้าสาขาจริง + 4 ชั่วโมง) แสดงเฉพาะเวลา HH:MM:SS
-                let deadlineText = '-';
-                if (row.arriveDate) {
-                    const deadlineDate = new Date(row.arriveDate.getTime() + (SLA_HOURS * 60 * 60 * 1000));
-                    const pad = (n) => String(n).padStart(2, '0');
-                    deadlineText = `${pad(deadlineDate.getHours())}:${pad(deadlineDate.getMinutes())}:${pad(deadlineDate.getSeconds())}`;
-                }
-
-                // จัดรูปแบบเบอร์โทรคนขับให้มีเลข 0 นำหน้าเสมอ
-                let phoneText = (row.driverPhone || '').trim();
-                if (phoneText && phoneText !== '-' && !phoneText.startsWith('0')) {
-                    phoneText = '0' + phoneText;
-                }
-
-                return `
-                <tr onclick="toggleRow(${index})" class="${palette.rowBg} transition-colors cursor-pointer select-none" data-row-index="${index}">
-                    <td class="py-3 px-3 text-center ${palette.num} font-bold tabular-nums">${index + 1}</td>
-                    <td class="py-3 px-3 whitespace-nowrap" id="countdown-cell-${index}">
-                        <!-- อัปเดตโดย renderCountdownCells -->
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="font-mono text-xs sm:text-sm font-bold ${palette.barcode}">${escapeHtml(row.barcode) || '-'}</span>
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="text-xs sm:text-sm font-semibold ${palette.license}">${escapeHtml(row.license)}</span>
-                    </td>
-                    <td class="py-3 px-3 text-center whitespace-nowrap">
-                        <button onclick="markAsCompleted(event, '${escapeHtml(getRowKey(row)).replace(/'/g, "\\'")}')" class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-2.5 py-1.5 min-h-[32px] rounded-md text-[11px] font-semibold transition-all shadow-sm" title="ลงเสร็จแล้ว">
-                            <span>เสร็จแล้ว</span>
-                        </button>
-                    </td>
-                    <td class="py-3 px-3 text-center">
-                        <span class="inline-flex items-center justify-center w-8 h-8 transition-colors ${palette.btn}">
-                            <i data-lucide="chevron-down" id="chevron-${index}" class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"></i>
-                        </span>
-                    </td>
-                </tr>
-                <tr id="details-row-${index}" class="${isExpanded ? '' : 'hidden'} ${palette.detailBg}">
-                    <td colspan="6" class="px-4 py-3 sm:px-6 border-b border-slate-200/80">
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-3 text-xs">
-                            <div class="col-span-2 sm:col-span-2 lg:col-span-1">
-                                <div class="text-[11px] font-semibold text-purple-800 mb-0.5">ชื่อเส้นทาง</div>
-                                <div class="font-semibold text-purple-950 break-words">${escapeHtml(row.route) || '-'}</div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-blue-800 mb-0.5">เบอร์โทรคนขับ 1</div>
-                                <div class="font-bold text-blue-700 tabular-nums">
-                                    ${phoneText && phoneText !== '-' ? `<a href="tel:${escapeHtml(phoneText)}" onclick="event.stopPropagation()" class="hover:underline">${escapeHtml(phoneText)}</a>` : '-'}
-                                </div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-cyan-800 mb-0.5">เวลารถเข้าสาขาจริง</div>
-                                <div class="font-semibold text-cyan-950 tabular-nums">${escapeHtml(row.arriveText) || '-'}</div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-teal-800 mb-0.5">พัสดุที่ถึงแล้ว</div>
-                                <div class="font-bold text-teal-950 tabular-nums">${row.parcels.toLocaleString()}</div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-amber-800 mb-0.5">ถุง BG ที่ถึงแล้ว</div>
-                                <div class="font-bold text-amber-950 tabular-nums">${row.bgBags.toLocaleString()}</div>
-                            </div>
-                            <div>
-                                <div class="text-[11px] font-semibold text-rose-700 mb-0.5">หมดเวลา</div>
-                                <div class="font-bold text-rose-600 tabular-nums">${deadlineText}</div>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-            `}).join('');
-
-            lucide.createIcons();
-            renderCountdownCells(now, filtered);
-            renderCompletedSidebar();
+                inspectionRows = parsed;
+            });
         }
 
         // เปิด/ปิด ดรอปดาวน์รายละเอียดของแต่ละแถว
@@ -677,77 +728,44 @@
             }
         }
 
-        // อัปเดตเฉพาะช่องนับเวลาถอยหลังทุกๆ วินาที (ไม่ให้หน้าจอกระพริบ)
-        function renderCountdownCells(now, list) {
-            const completedKeys = new Set(completedItems.map(i => i.key));
-            const targetList = list || vehicleRows.filter(row => !completedKeys.has(getRowKey(row)));
-
-            targetList.forEach((row, index) => {
-                const cell = document.getElementById(`countdown-cell-${index}`);
-                if (!row.arriveDate) {
-                    if (cell) cell.innerHTML = `<span class="text-slate-400 text-xs">ไม่มีข้อมูลเวลา</span>`;
-                    return;
-                }
-
-                // คำนวณเวลาครบกำหนด 4 ชั่วโมง
-                const deadlineMs = row.arriveDate.getTime() + (SLA_HOURS * 60 * 60 * 1000);
-                const remainingMs = deadlineMs - now.getTime();
-                const timeText = formatDuration(remainingMs);
-
-                let badgeClass = 'bg-emerald-500/15 text-emerald-800 border-emerald-500/35';
-
-                let textClass = 'text-emerald-700';
-
-                if (remainingMs < 0) {
-                    textClass = 'text-rose-600';
-                } else if (remainingMs < 60 * 60 * 1000) {
-                    textClass = 'text-amber-600';
-                }
-
-                if (cell) {
-                    cell.innerHTML = `
-                        <span class="text-xs sm:text-sm font-bold tabular-nums ${textClass}">${timeText}</span>
-                    `;
-                }
-            });
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        // อัปเดตข้อความเวลาที่แสดงในกล่อง "อัปเดตเมื่อ"
-        function setLastUpdatedClock(dateObj) {
-            const lastUpdatedEl = document.getElementById('last-updated');
-            if (!lastUpdatedEl) return;
-            const dateStr = dateObj.toLocaleDateString('th-TH', {
+        // อัปเดตเวลาช่อง "อัปเดตเมื่อ" (แสดงทั้งวันที่และเวลา)
+        function setLastUpdatedClock(date) {
+            const el = document.getElementById('last-updated');
+            if (!el) return;
+            const dateStr = date.toLocaleDateString('th-TH', {
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric'
             });
-            const timeStr = dateObj.toLocaleTimeString('th-TH', {
+            const timeStr = date.toLocaleTimeString('th-TH', {
                 hour12: false,
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit'
             });
-            lastUpdatedEl.textContent = `${dateStr} ${timeStr}`;
+            el.textContent = `${dateStr} ${timeStr}`;
         }
 
-        // เริ่มต้นทำงานเมื่อโหลดหน้าเสร็จ
-        window.onload = function() {
+        // ป้องกัน XSS เมื่อแสดงข้อความจากชีต
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            renderCompletedSidebar();
             updateClocksAndCountdowns();
             fetchSheetData();
 
-            // นับถอยหลังทุกๆ 1 วินาที
             setInterval(updateClocksAndCountdowns, 1000);
-            // ซิงค์ข้อมูลจากชีต Database ทุกๆ 10 วินาที
             setInterval(() => fetchSheetData(false), REFRESH_INTERVAL_MS);
-        };
+        });
     </script>
 </body>
 </html>
